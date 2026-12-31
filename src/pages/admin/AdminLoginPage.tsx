@@ -56,6 +56,13 @@ export function AdminLoginPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setError(
+          'Backend server (/api) is not connected on this domain. Admin login only works when the Node/Express server (server.ts) or database backend is running.'
+        );
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Invalid email or password');
@@ -64,7 +71,7 @@ export function AdminLoginPage() {
       setAdminSession(data.token, data.email);
       navigate('/admin', { replace: true });
     } catch {
-      setError('Network error while signing in.');
+      setError('Could not reach the server. Please check that the backend is running.');
     } finally {
       setSubmitting(false);
     }
