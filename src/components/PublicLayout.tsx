@@ -12,6 +12,7 @@ import {
   Facebook,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { AdBanner } from './AdBanner';
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   const { language, setLanguage, t, cartCount, settings, toastMessage } = useStore();
@@ -273,6 +274,32 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="flex-1">{children}</main>
+
+      {/* Storefront Advertisements */}
+      <aside
+        aria-label="Advertisements"
+        className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 no-print"
+      >
+        <div className="flex flex-col items-center gap-3">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-[#6B7280]">
+            {language === 'ur' ? 'اشتہار' : 'Advertisement'}
+          </span>
+          <div className="flex flex-wrap items-start justify-center gap-6">
+            <AdBanner
+              adKey="07f453922f59eb37b89b687d36ec1ad6"
+              width={160}
+              height={300}
+              title="Advertisement 160x300"
+            />
+            <AdBanner
+              adKey="f425c803fb94e97fb5394c7006b14032"
+              width={160}
+              height={600}
+              title="Advertisement 160x600"
+            />
+          </div>
+        </div>
+      </aside>
 
       {/* Footer */}
       <footer className="bg-[#0F1B2D] text-[#F7F5F0] mt-16 no-print">
