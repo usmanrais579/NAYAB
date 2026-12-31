@@ -1,0 +1,6 @@
+{
+  "name": "NAYAB COLLECTION",
+  "description": "Premium menswear online store in Pakistan — Shalwar Kameez, Kurta, Waistcoats, Shirts, Winter Wear & Accessories with Cash on Delivery and Easypaisa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

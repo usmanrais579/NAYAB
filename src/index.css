@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", "Plus Jakarta Sans", serif;
+
+  --color-navy: #0F1B2D;
+  --color-gold: #B8924A;
+  --color-cream: #F7F5F0;
+  --color-charcoal: #1F2937;
+  --color-muted: #6B7280;
+  --color-hairline: #E5E1D8;
+  --color-success: #2E7D5B;
+  --color-warning: #C77D0A;
+  --color-danger: #B3261E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F5F0;
+    color: #1F2937;
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-urdu);
+    line-height: 2.05;
+  }
+
+  html[dir="rtl"] .font-mono,
+  html[dir="rtl"] .tabular-nums {
+    font-family: var(--font-mono);
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
